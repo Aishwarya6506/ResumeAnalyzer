@@ -1,0 +1,11 @@
+Kavitha
+Software Engineer
+
+Skills:
+Machine Learning
+Pandas
+NumPy
+Classification
+Agile
+Scrum
+Testing

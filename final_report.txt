@@ -1,0 +1,9 @@
+
+    OFFLINE SMART RESUME ANALYZER REPORT
+    -------------------------------------
+    Total Skills Checked : 21
+    Skills Matched       : 17
+    Match Percentage     : 80.95%
+
+    Evaluation Result:
+    Candidate is highly skilled.

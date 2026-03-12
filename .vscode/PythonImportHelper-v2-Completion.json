@@ -1,0 +1,123 @@
+[
+    {
+        "label": "serial",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "serial",
+        "description": "serial",
+        "detail": "serial",
+        "documentation": {}
+    },
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess_text",
+        "importPath": "nlp_processor",
+        "description": "nlp_processor",
+        "isExtraImport": true,
+        "detail": "nlp_processor",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_score",
+        "importPath": "scorer",
+        "description": "scorer",
+        "isExtraImport": true,
+        "detail": "scorer",
+        "documentation": {}
+    },
+    {
+        "label": "send_to_hardware",
+        "importPath": "hardware",
+        "description": "hardware",
+        "isExtraImport": true,
+        "detail": "hardware",
+        "documentation": {}
+    },
+    {
+        "label": "generate_report",
+        "importPath": "report_generator",
+        "description": "report_generator",
+        "isExtraImport": true,
+        "detail": "report_generator",
+        "documentation": {}
+    },
+    {
+        "label": "SKILL_DATABASE",
+        "importPath": "skill_database",
+        "description": "skill_database",
+        "isExtraImport": true,
+        "detail": "skill_database",
+        "documentation": {}
+    },
+    {
+        "label": "send_to_hardware",
+        "kind": 2,
+        "importPath": "hardware",
+        "description": "hardware",
+        "peekOfCode": "def send_to_hardware(score):\n    try:\n        arduino = serial.Serial('COM3', 9600)\n        time.sleep(2)\n        if score < 40:\n            arduino.write(b'R')   # Red\n        elif score < 75:\n            arduino.write(b'Y')   # Yellow\n        else:\n            arduino.write(b'G')   # Green",
+        "detail": "hardware",
+        "documentation": {}
+    },
+    {
+        "label": "read_resume",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def read_resume(file_path):\n    try:\n        with open(file_path, \"r\", encoding=\"utf-8\") as file:\n            return file.read()\n    except FileNotFoundError:\n        print(\"Resume file not found.\")\n        return None\ndef main():\n    print(\"======================================\")\n    print(\" OFFLINE SMART RESUME ANALYZER SYSTEM \")",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "def main():\n    print(\"======================================\")\n    print(\" OFFLINE SMART RESUME ANALYZER SYSTEM \")\n    print(\"======================================\")\n    # Ask user for resume file name\n    filename = input(\"Enter resume file name (example: sample_resume.txt): \")\n    file_path = \"resumes/\" + filename\n    # Read resume\n    text = read_resume(file_path)\n    if text is None:",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess_text",
+        "kind": 2,
+        "importPath": "nlp_processor",
+        "description": "nlp_processor",
+        "peekOfCode": "def preprocess_text(text):\n    # Simple tokenizer (Compiler Design - Lexical Analysis concept)\n    text = text.lower()\n    tokens = text.split()\n    clean_tokens = []\n    for word in tokens:\n        word = word.strip(\".,!?()[]{}:;\\\"'\")\n        if word.isalpha():\n            clean_tokens.append(word)\n    return clean_tokens",
+        "detail": "nlp_processor",
+        "documentation": {}
+    },
+    {
+        "label": "generate_report",
+        "kind": 2,
+        "importPath": "report_generator",
+        "description": "report_generator",
+        "peekOfCode": "def generate_report(score, matched, total):\n    report = f\"\"\"\n    OFFLINE SMART RESUME ANALYZER REPORT\n    -------------------------------------\n    Total Skills Checked : {total}\n    Skills Matched       : {matched}\n    Match Percentage     : {score:.2f}%\n    Evaluation Result:\n    \"\"\"\n    if score < 40:",
+        "detail": "report_generator",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_score",
+        "kind": 2,
+        "importPath": "scorer",
+        "description": "scorer",
+        "peekOfCode": "def calculate_score(tokens):\n    total_skills = 0\n    matched_skills = 0\n    for category in SKILL_DATABASE:\n        for skill in SKILL_DATABASE[category]:\n            total_skills += 1\n            if skill in tokens:\n                matched_skills += 1\n    percentage = (matched_skills / total_skills) * 100\n    return percentage, matched_skills, total_skills",
+        "detail": "scorer",
+        "documentation": {}
+    },
+    {
+        "label": "SKILL_DATABASE",
+        "kind": 5,
+        "importPath": "skill_database",
+        "description": "skill_database",
+        "peekOfCode": "SKILL_DATABASE = {\n    \"nlp\": [\"tokenization\", \"stemming\", \"lemmatization\", \"nltk\", \"spacy\"],\n    \"compiler_design\": [\"lexer\", \"parser\", \"syntax analysis\", \"semantic analysis\"],\n    \"data_science\": [\"machine learning\", \"pandas\", \"numpy\", \"classification\"],\n    \"software_engineering\": [\"agile\", \"scrum\", \"testing\", \"design patterns\"],\n    \"project_development\": [\"documentation\", \"deployment\", \"git\", \"github\"]\n}",
+        "detail": "skill_database",
+        "documentation": {}
+    }
+]

@@ -1,0 +1,25 @@
+Priya
+Data Scientist
+
+Skills:
+Machine Learning
+Pandas
+NumPy
+Classification
+Tokenization
+Stemming
+Lemmatization
+NLTK
+SpaCy
+Lexer
+Parser
+Syntax Analysis
+Semantic Analysis
+Agile
+Scrum
+Testing
+Design Patterns
+Git
+GitHub
+Documentation
+Deployment
